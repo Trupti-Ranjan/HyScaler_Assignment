@@ -1,0 +1,445 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: #fdf6ec;
+  color: #2c1a0e;
+  min-height: 100vh;
+}
+
+/* ── Navbar ── */
+nav {
+  background: #2c1a0e;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+nav .brand {
+  font-family: "Playfair Display", serif;
+  font-size: 1.3rem;
+  color: #fff;
+}
+
+nav .brand span {
+  color: #e8925a;
+}
+
+nav a {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #fff;
+}
+
+/* ── Main container ── */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+/* ── Page title ── */
+.page-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  margin-bottom: 0.3rem;
+}
+
+.page-subtitle {
+  font-size: 0.875rem;
+  color: #7a6252;
+  margin-bottom: 1.75rem;
+}
+
+/* ── Search bar ── */
+.search-bar {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.25rem;
+  box-shadow: 0 2px 12px rgba(44, 26, 14, 0.08);
+  margin-bottom: 1rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.search-row input[type="text"],
+.search-row input[type="number"],
+.search-row select {
+  flex: 1;
+  min-width: 130px;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid #e8d8c4;
+  border-radius: 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.875rem;
+  color: #2c1a0e;
+  background: #fdf6ec;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-row input:focus,
+.search-row select:focus {
+  border-color: #c8702a;
+}
+
+.search-row input::placeholder {
+  color: #b09a87;
+}
+
+/* ── Buttons ── */
+.btn {
+  padding: 0.65rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    transform 0.15s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #c8702a;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #b5611f;
+}
+
+.btn-secondary {
+  background: #fff;
+  color: #c8702a;
+  border: 1.5px solid #c8702a;
+}
+
+.btn-secondary:hover {
+  background: #fdf6ec;
+}
+
+.btn-row {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* ── Loading spinner ── */
+#loading {
+  display: none;
+  text-align: center;
+  padding: 3rem 0;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e8d8c4;
+  border-top-color: #c8702a;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  margin: 0 auto 0.75rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#loading p {
+  font-size: 0.875rem;
+  color: #7a6252;
+}
+
+/* ── Recipe grid ── */
+#recipes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* ── Recipe card ── */
+.recipe-card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(44, 26, 14, 0.08);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+
+.recipe-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(44, 26, 14, 0.12);
+}
+
+.recipe-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.recipe-body {
+  padding: 1rem;
+}
+
+.recipe-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+
+.recipe-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.recipe-actions .btn {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ── Review section ── */
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.review-form input {
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #e8d8c4;
+  border-radius: 7px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 0.8rem;
+  color: #2c1a0e;
+  background: #fdf6ec;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.review-form input:focus {
+  border-color: #c8702a;
+}
+.review-form input::placeholder {
+  color: #b09a87;
+}
+
+.review-form .btn {
+  font-size: 0.8rem;
+  padding: 0.5rem;
+}
+
+/* ── Reviews list ── */
+.reviews-container {
+  margin-top: 0.5rem;
+}
+
+.review-item {
+  background: #fdf6ec;
+  border-radius: 7px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  color: #5a3e2b;
+  margin-bottom: 0.4rem;
+}
+
+/* ── Empty / error state ── */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 0;
+  color: #7a6252;
+  font-size: 0.9rem;
+}
+
+.empty-state .icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(60px);
+  background: #2c1a0e;
+  color: #fff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  opacity: 0;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+  white-space: nowrap;
+  z-index: 100;
+}
+
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+.toast.error {
+  background: #c0392b;
+}
+.toast.success {
+  background: #27ae60;
+}
+
+/* ── Recipe meta ── */
+.recipe-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: #7a6252;
+  margin-bottom: 0.6rem;
+}
+
+/* ── Nutrition pills ── */
+.nutrition-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.nutrient {
+  background: #fdf6ec;
+  border: 1px solid #e8d8c4;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  color: #5a3e2b;
+}
+
+/* ── Collapsible details ── */
+.details-block {
+  margin-bottom: 0.6rem;
+  border: 1px solid #e8d8c4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.details-block summary {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fdf6ec;
+  user-select: none;
+}
+
+.details-block summary:hover {
+  background: #f5e8d4;
+}
+
+.details-content {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.78rem;
+  color: #5a3e2b;
+  line-height: 1.6;
+  border-top: 1px solid #e8d8c4;
+}
+
+.instructions-list {
+  padding-left: 1.1rem;
+}
+
+.instructions-list li {
+  margin-bottom: 0.3rem;
+}
+
+/* Cook time & servings */
+.recipe-meta {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  color: #7a6252;
+  margin-bottom: 0.6rem;
+}
+
+/* Nutrition pills */
+.nutrition-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.nutrient {
+  background: #fdf6ec;
+  border: 1px solid #e8d8c4;
+  border-radius: 999px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.72rem;
+  color: #5a3e2b;
+}
+
+/* Collapsible sections */
+.details-block {
+  margin-bottom: 0.6rem;
+  border: 1px solid #e8d8c4;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.details-block summary {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: #fdf6ec;
+  user-select: none;
+}
+
+.details-block summary:hover {
+  background: #f5e8d4;
+}
+
+.details-content {
+  padding: 0.6rem 0.75rem;
+  font-size: 0.78rem;
+  color: #5a3e2b;
+  line-height: 1.6;
+  border-top: 1px solid #e8d8c4;
+}
+
+.instructions-list {
+  padding-left: 1.1rem;
+}
+
+.instructions-list li {
+  margin-bottom: 0.3rem;
+}
